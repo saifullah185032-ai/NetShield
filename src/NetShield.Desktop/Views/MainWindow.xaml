@@ -1,0 +1,257 @@
+<Window x:Class="NetShield.Desktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:NetShield.Desktop.ViewModels"
+        xmlns:views="clr-namespace:NetShield.Desktop.Views"
+        Title="NetShield — Network Security Platform"
+        Height="860" Width="1360" MinHeight="640" MinWidth="1200" Icon="/Assets/netshield.ico"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <views:DashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NetworkDiscoveryViewModel}">
+            <views:NetworkDiscoveryView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:WifiSecurityAuditViewModel}">
+            <views:WifiSecurityAuditView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PasswordLabHubViewModel}">
+            <views:PasswordLabHubView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PasswordSecurityLabViewModel}">
+            <views:PasswordSecurityLabView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:VulnerabilityScannerViewModel}">
+            <views:VulnerabilityScannerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SecurityEventsViewModel}">
+            <views:SecurityEventsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+            <views:ReportsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ConfigurationViewModel}">
+            <views:ConfigurationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AuditLogsViewModel}">
+            <views:AuditLogsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PortServiceScannerViewModel}">
+            <views:PortServiceScannerView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CveIntelligenceViewModel}">
+            <views:CveIntelligenceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TrafficAnalysisViewModel}">
+            <views:TrafficAnalysisView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EthicalHackingLabViewModel}">
+            <views:EthicalHackingLabView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DeviceMonitoringViewModel}">
+            <views:DeviceMonitoringView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SystemCheckViewModel}">
+            <views:SystemCheckView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HostSecurityViewModel}">
+            <views:HostSecurityView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:FindingsViewModel}">
+            <views:FindingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ScanComparisonViewModel}">
+            <views:ScanComparisonView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DashboardPlaceholderViewModel}">
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8">
+                <TextBlock Text="Module not yet implemented — see ROADMAP.md"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Activity console. Running: full (header, progress bar, live log). Finished: one status line with the result; "Details" opens the log.
+             Every line in the log is a real event. -->
+        <Border DockPanel.Dock="Bottom" Background="#080D11" BorderBrush="#1F3B2E" BorderThickness="0,1,0,0" Padding="20,8,20,8">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Activity.IsVisible}" Value="True">
+                            <Setter Property="Visibility" Value="Visible" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Header (always visible) -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="9" Height="9" Fill="{Binding Activity.StateBrush}" Opacity="{Binding Activity.DotOpacity}" Margin="0,1,10,0" />
+                        <TextBlock Text="{Binding Activity.StateLabel}" FontFamily="Consolas" FontSize="11" FontWeight="Bold"
+                                   Foreground="{Binding Activity.StateBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="  |  " FontFamily="Consolas" FontSize="12" Foreground="#2C4A3C" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Activity.Title}" FontFamily="Consolas" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="#E6F4EC" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Activity.Others}" FontFamily="Consolas" FontSize="11"
+                                   Foreground="{StaticResource TextSecondaryBrush}" Margin="14,0,0,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Activity.ResultText, StringFormat='   {0}'}" FontFamily="Consolas" FontSize="12"
+                                   Foreground="#9FD8B8" Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Activity.ElapsedText}" FontFamily="Consolas" FontSize="17" FontWeight="Bold"
+                                   Foreground="{Binding Activity.StateBrush}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Activity.EstimateText, StringFormat='   {0}'}" FontFamily="Consolas" FontSize="11"
+                                   Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                        <Button Content="{Binding Activity.DetailsLabel}" Command="{Binding Activity.ToggleDetailsCommand}" Padding="10,2" Margin="14,0,0,0"
+                                FontFamily="Consolas" FontSize="11" />
+                        <Button Content="Dismiss" Command="{Binding Activity.DismissCommand}" Padding="10,2" Margin="6,0,0,0" FontFamily="Consolas" FontSize="11"
+                                Visibility="{Binding Activity.IsFinished, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Progress (when expanded) -->
+                <Grid Grid.Row="1" Margin="0,8,0,8" Visibility="{Binding Activity.IsExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+                    <ProgressBar Grid.Column="0" Height="4" Minimum="0" Maximum="100" Value="{Binding Activity.Progress, Mode=OneWay}"
+                                 IsIndeterminate="{Binding Activity.IsIndeterminate}" Foreground="{Binding Activity.StateBrush}"
+                                 Background="#14231C" BorderThickness="0" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding Activity.PercentText}" FontFamily="Consolas" FontSize="11"
+                               Foreground="{Binding Activity.StateBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+
+                <!-- Live log (when expanded) -->
+                <Border Grid.Row="2" Background="#05080B" BorderBrush="#14231C" BorderThickness="1" CornerRadius="3" Padding="10,6"
+                        Visibility="{Binding Activity.IsExpanded, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Activity.LogText}" FontFamily="Consolas" FontSize="11.5" LineHeight="16"
+                                   Foreground="#9FD8B8" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Activity.Tip}" FontFamily="Consolas" FontSize="10.5" Foreground="#4F6F60"
+                                   TextTrimming="CharacterEllipsis" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Nav sidebar -->
+        <Border Grid.Column="0" Background="#14171C" BorderBrush="#1F3B2E" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Margin="20,12,12,16">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Ellipse Width="8" Height="8" Margin="0,1,8,0" VerticalAlignment="Center">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="{StaticResource CriticalBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding EngineOnline}" Value="True">
+                                            <Setter Property="Fill" Value="{StaticResource AccentBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock Text="{Binding EngineText}" FontFamily="Consolas" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding VersionText}" FontFamily="Consolas" FontSize="10.5" Foreground="#4F5862" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Top" Margin="0,16,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="16,0,0,4">
+                        <Image Source="/Assets/netshield-64.png" Width="36" Height="36" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,10,0" />
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="NET" FontFamily="Consolas" FontSize="20" FontWeight="Bold" Foreground="#E6F4EC" />
+                                <TextBlock Text="SHIELD" FontFamily="Consolas" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                            </StackPanel>
+                            <TextBlock Text="network security platform" FontFamily="Consolas" FontSize="10" Foreground="#4F5862" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Border Height="1" Background="#1F3B2E" Margin="16,12,16,10" />
+                </StackPanel>
+
+                <ListBox ItemsSource="{Binding NavItems}" SelectedItem="{Binding SelectedNav, Mode=TwoWay}"
+                         Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                            <Setter Property="Padding" Value="15,6" />
+                            <Setter Property="Cursor" Value="Hand" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#1B2027" />
+                                                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#10211A" />
+                                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                                <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" FontSize="12.5"
+                                       Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- Content region -->
+        <Grid Grid.Column="1" Margin="24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,16">
+                <TextBlock Text="{Binding PageTitle}" FontFamily="Consolas" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" />
+                <TextBlock Text="{Binding StatusMessage}" FontSize="13" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0" />
+                <Border Height="1" Background="#1F3B2E" Margin="0,12,0,0" />
+            </StackPanel>
+
+            <!-- The page fills the window; when the window is smaller than the page's design size the page scrolls instead of cutting content off. -->
+            <ScrollViewer x:Name="PageScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                          ScrollChanged="PageScroll_ScrollChanged">
+                <ContentControl x:Name="PageHost" Content="{Binding CurrentViewModel}" />
+            </ScrollViewer>
+        </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

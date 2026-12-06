@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The slim shared core: the risk score and the finding-status rules. It depends only on the domain types, with no database, no Excel and no web code,
+    so the standalone Agent (and anything else small) can use the SAME scoring as the desktop app without carrying Entity Framework, SQLite or ClosedXML.
+    The namespace is still NetShield.RiskAssessment so nothing that uses these types had to change.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetShield.RiskAssessment</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetShield.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NetShield.Domain\NetShield.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

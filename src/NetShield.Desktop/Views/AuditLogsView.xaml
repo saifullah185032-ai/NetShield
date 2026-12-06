@@ -1,0 +1,31 @@
+<UserControl x:Class="NetShield.Desktop.Views.AuditLogsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="Refresh" Command="{Binding RefreshCommand}" Padding="12,6" Margin="0,0,8,0" />
+            <Button Content="Export CSV" Command="{Binding ExportCsvCommand}" Padding="12,6" Margin="0,0,8,0" />
+            <Button Content="Clear..." Command="{Binding ClearCommand}" Padding="12,6" Margin="0,0,16,0" />
+            <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" CornerRadius="8">
+            <ListView ItemsSource="{Binding Logs}" Background="Transparent" BorderThickness="0" Margin="8">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Time" DisplayMemberBinding="{Binding TimestampUtc, Converter={StaticResource UtcToLocalTimeConverter}, StringFormat='{}{0:g}'}" Width="140" />
+                        <GridViewColumn Header="User" DisplayMemberBinding="{Binding UserId}" Width="120" />
+                        <GridViewColumn Header="Action" DisplayMemberBinding="{Binding Action}" Width="150" />
+                        <GridViewColumn Header="Details" DisplayMemberBinding="{Binding Details}" Width="500" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+    </Grid>
+</UserControl>

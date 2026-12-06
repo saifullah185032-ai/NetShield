@@ -1,0 +1,86 @@
+<UserControl x:Class="NetShield.Desktop.Views.ConfigurationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="4,4,16,24">
+
+            <!-- Authorized scan ranges -->
+            <TextBlock Text="Authorized Scan Ranges" FontSize="16" FontWeight="Bold" Margin="0,0,0,4" />
+            <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="{Binding NewRangeInput, UpdateSourceTrigger=PropertyChanged}" Width="260" Margin="0,0,8,0" />
+                <Button Content="Add" Command="{Binding AddRangeCommand}" Padding="12,6" Margin="0,0,8,0" />
+                <Button Content="Remove Selected" Command="{Binding RemoveSelectedCommand}" Padding="12,6" />
+            </StackPanel>
+            <TextBlock Text="Format: CIDR notation, e.g. 192.168.1.0/24" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,4,0,8" />
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="8" Height="110">
+                <ListBox ItemsSource="{Binding AuthorizedIpRanges}" SelectedItem="{Binding SelectedRange}"
+                         Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimaryBrush}" />
+            </Border>
+
+            <!-- Excluded hosts -->
+            <TextBlock Text="Excluded Hosts" FontSize="16" FontWeight="Bold" Margin="0,24,0,4" />
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"
+                       Text="Hosts or ranges that are never scanned: for example the router, or a printer or industrial device that misbehaves when probed. Applies to Network Discovery, the Lab and Device Monitoring." />
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="{Binding NewExclusionInput, UpdateSourceTrigger=PropertyChanged}" Width="260" Margin="0,0,8,0" />
+                <Button Content="Add" Command="{Binding AddExclusionCommand}" Padding="12,6" Margin="0,0,8,0" />
+                <Button Content="Remove Selected" Command="{Binding RemoveExclusionCommand}" Padding="12,6" />
+            </StackPanel>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="8" Height="90" Margin="0,8,0,0">
+                <ListBox ItemsSource="{Binding ExcludedTargets}" SelectedItem="{Binding SelectedExclusion}"
+                         Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimaryBrush}" />
+            </Border>
+
+            <!-- NVD API key -->
+            <TextBlock Text="NVD API Key" FontSize="16" FontWeight="Bold" Margin="0,24,0,4" />
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,10"
+                       Text="Optional. A free key from nvd.nist.gov lets the CVE lookup check many more services per run. It is stored encrypted for your Windows account (never as plain text) and is never sent anywhere except to NVD." />
+            <StackPanel Orientation="Horizontal">
+                <PasswordBox x:Name="NvdKeyBox" Width="300" Margin="0,0,8,0" PasswordChanged="OnNvdKeyChanged" />
+                <Button Content="Save key" Command="{Binding SaveNvdKeyCommand}" Padding="12,6" Margin="0,0,8,0" />
+                <Button Content="Remove key" Command="{Binding RemoveNvdKeyCommand}" Padding="12,6" />
+            </StackPanel>
+            <TextBlock Text="{Binding NvdKeyStatus}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+
+            <!-- General settings -->
+            <TextBlock Text="Scanning, Data and Reports" FontSize="16" FontWeight="Bold" Margin="0,24,0,8" />
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="260" />
+                    <ColumnDefinition Width="320" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Scan intensity" VerticalAlignment="Center" Margin="0,0,0,10" />
+                <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding IntensityChoices}" SelectedItem="{Binding SelectedIntensity}" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="1" Text="Keep scans for (days, 0 = forever)" VerticalAlignment="Center" Margin="0,0,0,10" />
+                <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding RetentionDaysText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="2" Text="Missed checks before a device is gone" VerticalAlignment="Center" Margin="0,0,0,10" />
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding MissesText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="3" Text="Organization name (reports)" VerticalAlignment="Center" Margin="0,0,0,10" />
+                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding OrganizationName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="4" Text="Assessor name (reports)" VerticalAlignment="Center" Margin="0,0,0,10" />
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding AssessorName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+
+                <TextBlock Grid.Row="5" Text="Report logo (PNG / JPEG / GIF, max 512 KB)" VerticalAlignment="Center" Margin="0,0,0,10" />
+                <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBox Text="{Binding LogoPath, UpdateSourceTrigger=PropertyChanged}" Width="200" Margin="0,0,6,0" />
+                    <Button Content="Browse" Command="{Binding BrowseLogoCommand}" Padding="8,3" Margin="0,0,6,0" />
+                    <Button Content="Clear" Command="{Binding ClearLogoCommand}" Padding="8,3" />
+                </StackPanel>
+            </Grid>
+            <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,10"
+                       Text="Intensity: quick = faster, less thorough version detection; standard = the default; thorough = tries hardest to identify service versions (slower)." />
+            <Button Content="Save" Command="{Binding SaveGeneralCommand}" Padding="16,6" HorizontalAlignment="Left" />
+            <TextBlock Text="{Binding GeneralStatusText}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,8,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

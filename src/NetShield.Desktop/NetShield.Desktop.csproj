@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Assets\netshield.ico</ApplicationIcon>
+    <RootNamespace>NetShield.Desktop</RootNamespace>
+    <AssemblyName>NetShield.Desktop</AssemblyName>
+    <Version>1.0.1</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="9.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+    <!-- PDF export (HTML -> PDF through the Edge WebView2 runtime). 1.0.2420.47 is a version known to exist on NuGet;
+         raise it in the NuGet UI once you have confirmed a newer one. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2420.47" />
+    <!-- Explicit overrides: force patched versions of transitive deps. -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The shared assessment library (also used by the standalone Agent) powers the "This PC Security" screen, so the app and the Agent can never disagree. -->
+    <ProjectReference Include="..\NetShield.HostAssessment\NetShield.HostAssessment.csproj" />
+    <ProjectReference Include="..\NetShield.Application\NetShield.Application.csproj" />
+    <ProjectReference Include="..\NetShield.Infrastructure\NetShield.Infrastructure.csproj" />
+    <ProjectReference Include="..\NetShield.Scanner\NetShield.Scanner.csproj" />
+    <ProjectReference Include="..\NetShield.WifiAudit\NetShield.WifiAudit.csproj" />
+    <ProjectReference Include="..\NetShield.PasswordLab\NetShield.PasswordLab.csproj" />
+    <ProjectReference Include="..\NetShield.Vulnerability\NetShield.Vulnerability.csproj" />
+    <ProjectReference Include="..\NetShield.ScanOrchestration\NetShield.ScanOrchestration.csproj" />
+    <ProjectReference Include="..\NetShield.RiskAssessment\NetShield.RiskAssessment.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\netshield.ico" />
+    <Resource Include="Assets\netshield-64.png" />
+    <Resource Include="Assets\netshield-256.png" />
+  </ItemGroup>
+
+</Project>

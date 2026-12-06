@@ -1,0 +1,31 @@
+<UserControl x:Class="NetShield.Desktop.Views.CveIntelligenceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal">
+                <TextBox Text="{Binding SearchTerm, UpdateSourceTrigger=PropertyChanged}" Width="300" Margin="0,0,8,0" />
+                <Button Content="Search NVD" Command="{Binding SearchCommand}" Padding="12,6" />
+            </StackPanel>
+            <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" CornerRadius="8">
+            <ListView ItemsSource="{Binding Results}" Background="Transparent" BorderThickness="0" Margin="8">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="CVE ID" DisplayMemberBinding="{Binding CveId}" Width="130" />
+                        <GridViewColumn Header="CVSS" DisplayMemberBinding="{Binding CvssScore}" Width="60" />
+                        <GridViewColumn Header="Severity" DisplayMemberBinding="{Binding Severity}" Width="90" />
+                        <GridViewColumn Header="Description" DisplayMemberBinding="{Binding Description}" Width="550" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,72 @@
+<UserControl x:Class="NetShield.Desktop.Views.DeviceMonitoringView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Target subnet:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Text="{Binding TargetSubnet, UpdateSourceTrigger=PropertyChanged}" Width="200" Margin="0,0,16,0"
+                     IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBoolConverter}}" />
+            <TextBlock Text="Check every (minutes):" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <TextBox Text="{Binding IntervalMinutes, UpdateSourceTrigger=PropertyChanged}" Width="50" Margin="0,0,16,0"
+                     IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBoolConverter}}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="Start" Command="{Binding StartCommand}" Padding="12,6" Margin="0,0,8,0"
+                    Visibility="{Binding IsRunning, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+            <Button Content="Pause" Command="{Binding PauseCommand}" Padding="12,6" Margin="0,0,8,0"
+                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibilityConverter}}"
+                    IsEnabled="{Binding IsPaused, Converter={StaticResource InverseBoolConverter}}" />
+            <Button Content="Resume" Command="{Binding ResumeCommand}" Padding="12,6" Margin="0,0,8,0"
+                    Visibility="{Binding IsPaused, Converter={StaticResource BoolToVisibilityConverter}}" />
+            <Button Content="Stop" Command="{Binding StopCommand}" Padding="12,6" Margin="0,0,16,0"
+                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibilityConverter}}" />
+            <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="0,0,8,0">
+                <DockPanel Margin="12">
+                    <TextBlock DockPanel.Dock="Top" Text="Devices (last check)" FontWeight="Bold" Margin="0,0,0,8" />
+                    <ListView ItemsSource="{Binding LastCheckDevices}" Background="Transparent" BorderThickness="0">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="IP" DisplayMemberBinding="{Binding IpAddress}" Width="110" />
+                                <GridViewColumn Header="Hostname" DisplayMemberBinding="{Binding Hostname}" Width="140" />
+                                <GridViewColumn Header="MAC" DisplayMemberBinding="{Binding MacAddress}" Width="140" />
+                                <GridViewColumn Header="Open Ports" DisplayMemberBinding="{Binding OpenPortCount}" Width="80" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="8,0,0,0">
+                <DockPanel Margin="12">
+                    <TextBlock DockPanel.Dock="Top" Text="Monitoring Activity" FontWeight="Bold" Margin="0,0,0,8" />
+                    <ListView ItemsSource="{Binding RecentMonitoringEvents}" Background="Transparent" BorderThickness="0">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Time" DisplayMemberBinding="{Binding OccurredUtc, Converter={StaticResource UtcToLocalTimeConverter}, StringFormat='{}{0:t}'}" Width="70" />
+                                <GridViewColumn Header="Type" DisplayMemberBinding="{Binding EventType}" Width="150" />
+                                <GridViewColumn Header="Description" DisplayMemberBinding="{Binding Description}" Width="280" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

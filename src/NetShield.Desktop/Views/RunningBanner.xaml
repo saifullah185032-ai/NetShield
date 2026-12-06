@@ -1,0 +1,14 @@
+<UserControl x:Class="NetShield.Desktop.Views.RunningBanner"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Shown on a screen while its own work is running. The detailed live console is at the bottom of the window. -->
+    <Border Background="#0C1A14" BorderBrush="#1F3B2E" BorderThickness="1" CornerRadius="4" Padding="12,8" Margin="0,6,0,0">
+        <StackPanel>
+            <TextBlock x:Name="MessageText" FontFamily="Consolas" FontSize="12" Foreground="{StaticResource AccentBrush}" TextWrapping="Wrap" />
+            <ProgressBar IsIndeterminate="True" Height="3" Margin="0,8,0,0" Foreground="{StaticResource AccentBrush}"
+                         Background="#14231C" BorderThickness="0" />
+            <TextBlock Text="You can open other screens: this keeps running and its result will be here when you return."
+                       FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,6,0,0" TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

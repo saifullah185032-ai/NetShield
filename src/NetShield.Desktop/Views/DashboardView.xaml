@@ -1,0 +1,101 @@
+<UserControl x:Class="NetShield.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="Refresh" Command="{Binding RefreshCommand}" Padding="12,6" Margin="0,0,16,0" />
+            <TextBlock Text="{Binding SecurityPostureSummary}" Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <UniformGrid Grid.Row="1" Columns="7" Margin="0,0,0,16">
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="4" Padding="12"
+                    Visibility="{Binding Risk, Converter={StaticResource ObjectToVisibilityConverter}}">
+                <StackPanel>
+                    <TextBlock Text="Risk Score" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock FontSize="28" FontWeight="Bold">
+                        <Run Text="{Binding Risk.Score, Mode=OneWay}" />
+                        <Run Text="{Binding Risk.Grade, Mode=OneWay, StringFormat='({0})'}" />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="4" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="Devices" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding TotalDevices}" FontSize="28" FontWeight="Bold" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="4" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="Wi-Fi Audited" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding WifiNetworksAudited}" FontSize="28" FontWeight="Bold" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="4" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="Critical" Foreground="{StaticResource CriticalBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding CriticalFindings}" FontSize="28" FontWeight="Bold"
+                               Foreground="{StaticResource CriticalBrush}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="4" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="High" Foreground="{StaticResource HighBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding HighFindings}" FontSize="28" FontWeight="Bold"
+                               Foreground="{StaticResource HighBrush}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="4" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="Medium" Foreground="{StaticResource MediumBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding MediumFindings}" FontSize="28" FontWeight="Bold"
+                               Foreground="{StaticResource MediumBrush}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" CornerRadius="8" Margin="4" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="Low" Foreground="{StaticResource LowBrush}" FontSize="12" />
+                    <TextBlock Text="{Binding LowFindings}" FontSize="28" FontWeight="Bold"
+                               Foreground="{StaticResource LowBrush}" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" CornerRadius="8" Padding="16">
+            <StackPanel>
+                <TextBlock Text="Last completed scan" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+                <TextBlock Text="{Binding LastScanCompletedUtc, Converter={StaticResource UtcToLocalTimeConverter}, StringFormat='{}{0:g}', TargetNullValue='No scan yet'}"
+                           FontSize="16" Margin="0,4,0,16" />
+                <StackPanel Visibility="{Binding HasTopFindings, Converter={StaticResource BoolToVisibilityConverter}}" Margin="0,0,0,14">
+                    <TextBlock Text="FIX FIRST (latest scan)" FontFamily="Consolas" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Margin="0,0,0,6" />
+                    <ItemsControl ItemsSource="{Binding TopFindings}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80" />
+                                        <ColumnDefinition Width="230" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding Severity}" Style="{StaticResource SeverityText}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Where}" FontFamily="Consolas" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Text}" TextWrapping="Wrap" FontSize="12.5" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <TextBlock Text="This dashboard reflects data already collected by Network Discovery, Wi-Fi Security Audit, and Vulnerability Scanner — it does not run a new scan itself. Use those screens, then return here."
+                           Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                <TextBlock Margin="0,10,0,0" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"
+                           Text="Why can this score differ from the NetShield Agent's? This score covers what your NETWORK exposes (ports other machines can reach). The Agent, and the 'This PC Security' screen, also read this computer's own settings (firewall, SMBv1, Remote Desktop, UAC, Defender, updates). Both use the same scoring formula." />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

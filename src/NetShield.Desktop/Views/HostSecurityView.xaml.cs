@@ -1,0 +1,8 @@
+using System.Windows.Controls;
+
+namespace NetShield.Desktop.Views;
+
+public partial class HostSecurityView : UserControl
+{
+    public HostSecurityView() => InitializeComponent();
+}

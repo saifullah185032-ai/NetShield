@@ -1,0 +1,28 @@
+<UserControl x:Class="NetShield.Desktop.Views.WifiSecurityAuditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="Run Audit" Command="{Binding RunAuditCommand}" Padding="12,6" Margin="0,0,16,0" />
+            <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{StaticResource SurfaceBrush}" CornerRadius="8">
+            <ListView ItemsSource="{Binding Findings}" Background="Transparent" BorderThickness="0" Margin="8">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="SSID" DisplayMemberBinding="{Binding Ssid}" Width="180" />
+                        <GridViewColumn Header="Severity" DisplayMemberBinding="{Binding Severity}" Width="100" />
+                        <GridViewColumn Header="Finding" DisplayMemberBinding="{Binding Message}" Width="700" />
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Border>
+    </Grid>
+</UserControl>
