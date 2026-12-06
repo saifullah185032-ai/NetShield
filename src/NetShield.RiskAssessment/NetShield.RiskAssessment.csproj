@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetShield.RiskAssessment</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Excel export. MIT. SixLabors.Fonts is pinned to 1.0.0 deliberately: ClosedXML 0.105.1 accepts
+         [1.0.0, 3.0.0) and 2.x+ of that package moved to the Six Labors Split License. See THIRD_PARTY_NOTICES.md. -->
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="SixLabors.Fonts" Version="1.0.0" />
+    <!-- Windows DPAPI for the stored NVD API key. MIT, no dependencies; 10.0.0 and 10.0.1 exist on NuGet (checked 20 Nov 2026). -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetShield.Core\NetShield.Core.csproj" />
+    <ProjectReference Include="..\NetShield.Domain\NetShield.Domain.csproj" />
+    <ProjectReference Include="..\NetShield.Infrastructure\NetShield.Infrastructure.csproj" />
+    <ProjectReference Include="..\NetShield.Application\NetShield.Application.csproj" />
+    <ProjectReference Include="..\NetShield.ScanOrchestration\NetShield.ScanOrchestration.csproj" />
+    <ProjectReference Include="..\NetShield.Vulnerability\NetShield.Vulnerability.csproj" />
+  </ItemGroup>
+</Project>

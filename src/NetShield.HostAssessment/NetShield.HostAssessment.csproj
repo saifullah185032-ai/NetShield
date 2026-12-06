@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The shared "this PC" assessment engine: Windows settings checks, installed software, listening ports, findings and the risk score, plus the
+    HTML/JSON report. It is used by BOTH the standalone NetShield Agent (src/NetShield.Agent, a console program) and the desktop app
+    ("This PC Security"), so the two can never disagree. It contains no UI and no console output, and (since 0.10.4) depends only on the slim NetShield.Core, not on the database/Excel project.
+    The namespaces are still NetShield.Agent and NetShield.Agent.Collectors (kept so nothing that uses them had to change).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetShield.Agent</RootNamespace>
+    <Version>1.0.1</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetShield.Agent.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NetShield.Domain\NetShield.Domain.csproj" />
+    <ProjectReference Include="..\NetShield.Application\NetShield.Application.csproj" />
+    <ProjectReference Include="..\NetShield.Vulnerability\NetShield.Vulnerability.csproj" />
+    <ProjectReference Include="..\NetShield.Core\NetShield.Core.csproj" />
+  </ItemGroup>
+
+</Project>
