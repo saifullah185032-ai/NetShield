@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="FluentAssertions" Version="6.12.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NetShield.PasswordLab\NetShield.PasswordLab.csproj" />
+    <ProjectReference Include="..\..\src\NetShield.Vulnerability\NetShield.Vulnerability.csproj" />
+    <ProjectReference Include="..\..\src\NetShield.RiskAssessment\NetShield.RiskAssessment.csproj" />
+    <ProjectReference Include="..\..\src\NetShield.ScanOrchestration\NetShield.ScanOrchestration.csproj" />
+    <ProjectReference Include="..\..\src\NetShield.Application\NetShield.Application.csproj" />
+    <ProjectReference Include="..\..\src\NetShield.WifiAudit\NetShield.WifiAudit.csproj" />
+    <ProjectReference Include="..\..\src\NetShield.Scanner\NetShield.Scanner.csproj" />
+    <ProjectReference Include="..\..\src\NetShield.Domain\NetShield.Domain.csproj" />
+  </ItemGroup>
+</Project>

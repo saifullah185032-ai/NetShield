@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    NetShield Agent: standalone, no-UI scan of THIS machine (see documentation/DESIGN_NetShield_Agent.md).
+    Only the command-line part lives here (argument parsing and console output). The assessment itself is in the shared
+    NetShield.HostAssessment library, which the desktop app also uses. This project is in NetShield.Agent.sln, not NetShield.sln.
+    Build it on its own:    dotnet build src/NetShield.Agent      Ship it:  installer\Build-Agent-Package.bat  (a portable zip: one .exe plus Scan-This-PC.bat)
+    See documentation/AGENT_QUICKSTART.md for the exact commands.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>netshield-agent</AssemblyName>
+    <RootNamespace>NetShield.Agent</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationIcon>..\..\assets\netshield.ico</ApplicationIcon>
+    <Version>1.0.1</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NetShield.HostAssessment\NetShield.HostAssessment.csproj" />
+    <ProjectReference Include="..\NetShield.Domain\NetShield.Domain.csproj" />
+    <ProjectReference Include="..\NetShield.Application\NetShield.Application.csproj" />
+    <ProjectReference Include="..\NetShield.Vulnerability\NetShield.Vulnerability.csproj" />
+  </ItemGroup>
+
+</Project>

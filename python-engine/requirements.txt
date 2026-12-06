@@ -1,0 +1,6 @@
+# Runtime dependencies. Nmap itself is installed separately (see README);
+# python-nmap and scapy were removed: Nmap's XML is parsed with the standard
+# library (app/common/nmap_xml.py), and scapy was never imported.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8

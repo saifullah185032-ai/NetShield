@@ -1,0 +1,15 @@
+NetShield: authorised use only
+
+NetShield finds devices on a network, checks which ports and services they expose, reads security settings of the computer it runs on,
+and can capture traffic metadata. These actions are legitimate when you do them on networks and computers that you own or that you have
+clear, written permission to assess. Doing them on anyone else's network or computer can be illegal where you live.
+
+By installing and using NetShield you confirm that you will:
+  - assess only networks and computers you own or are authorised, in writing, to assess;
+  - keep the results private: they list a network's devices, open ports, software and weaknesses;
+  - use the findings to fix problems, not to attack anything.
+
+NetShield does not exploit weaknesses, does not read the content of network traffic, and does not change the computers it checks.
+It reports what it can see; a finding marked as a lead or a heuristic must be verified before you act on it.
+
+This notice is not legal advice.
